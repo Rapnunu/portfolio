@@ -1,0 +1,24 @@
+{
+  "name": "RAPHAEL EDRIAN V. TAN",
+  "contact": ["raphaeledriantan@gmail.com | +63 921 477 7652", "Antipolo City, Rizal"],
+  "link": {"text": "linkedin.com/in/raphael-edrian-tan", "url": "https://www.linkedin.com/in/raphael-edrian-tan"},
+  "objective": "To obtain a Data Analyst or Data Science internship where I can apply my knowledge of Python, SQL, data cleaning, preprocessing, and data visualization. Contribute analytical problem-solving, attention to detail, and teamwork to data-driven projects while developing practical industry experience.",
+  "education": [
+    {"school": "FEU Institute of Technology", "years": "2023–2027", "degree": "Bachelor of Science in Computer Science, Specialization in Data Science (Final Year)"}
+  ],
+  "skills": [
+    {"label": "Programming & Databases", "items": "Python, SQL, TypeScript"},
+    {"label": "Data Analysis & Visualization", "items": "pandas, NumPy, Microsoft Excel, Tableau, Matplotlib, Seaborn, Data Cleaning and Preprocessing"},
+    {"label": "Development Tools", "items": "Jupyter Notebook, Google Colab, Git, GitHub, Next.js"},
+    {"label": "AI-Assisted Development", "items": "Cursor, Claude, ChatGPT"}
+  ],
+  "certifications": [
+    "Information Technology Specialist in Python  |  Issued July 2025",
+    "PMI Project Management Ready  |  Issued March 2026",
+    "FEU Tech 1TSY2526 CCSMA Dean's Lister (Bronze)"
+  ],
+  "organizations": [
+    {"name": "FEU Tech ACM Student Chapter", "detail": "Member  |  2023 – Present"},
+    {"name": "Junior Philippine Computer Society – FEU Tech Chapter", "detail": "Member  |  2024 – 2025"}
+  ]
+}

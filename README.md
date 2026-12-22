@@ -28,6 +28,18 @@ files/              resume (PDF)
 brand/              the RT knight logo
 ```
 
+## Adding a project
+
+Projects live in one file, [`content/projects.json`](content/projects.json), and feed both the website and the resume.
+
+1. Add an entry to `content/projects.json` (copy an existing one). The `resume` part holds the heading, role and bullet points used on the resume. Put the project's cover image in `images/`.
+2. Commit and push to `main`.
+3. A GitHub Action ([build.yml](.github/workflows/build.yml)) rebuilds the Projects section in `index.html` and `files/Raphael_Edrian_Tan_Resume.pdf`, then commits them.
+
+The resume stays on one page by tightening its spacing. If it still doesn't fit, the build log shows a warning and the resume runs to two pages until some bullets are shortened. The resume's other sections (objective, skills, certifications, organizations) are in [`content/resume.json`](content/resume.json).
+
+To build on your own computer instead: `pip install playwright`, `python -m playwright install chromium`, then `python scripts/build.py`.
+
 ## Running it locally
 
 The browser blocks loading the 3D model when you open `index.html` by double-clicking it, so use a small local server:

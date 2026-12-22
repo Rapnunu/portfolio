@@ -1,0 +1,146 @@
+[
+  {
+    "title": "FrostHub",
+    "when": "Dec 2025 – Present",
+    "kind": "Thesis · Team of four",
+    "role": "Thesis project contributor",
+    "summary": "Sales forecasting with stock optimization for a frozen meat business.",
+    "problem": "The business restocked by hand, which led to overstocking and spoilage, and had no clear view of its sales trends.",
+    "solution": "A web system that forecasts weekly sales using a hybrid SARIMA–XGBoost model and recommends how much stock to reorder.",
+    "contribution": [
+      "<b>Data preparation:</b> cleaned and standardized 172,056 sales records with Python and pandas for the forecasting model.",
+      "<b>Functional testing:</b> manually tested the system's features and workflows and reported issues to the team.",
+      "<b>Design:</b> contributed to the UI/UX and the forecasting and inventory workflows.",
+      "<b>Research:</b> helped write the thesis manuscript."
+    ],
+    "tech": [
+      "Python",
+      "pandas",
+      "XGBoost",
+      "Flask",
+      "PHP",
+      "MariaDB"
+    ],
+    "image": "images/frosthub.webp",
+    "alt": "FrostHub sales forecast screen",
+    "cover_full": "images/fh-forecast.webp",
+    "screenshots": [
+      {
+        "image": "images/fh-dashboard.webp",
+        "caption": "Dashboard"
+      },
+      {
+        "image": "images/fh-to-order.webp",
+        "caption": "Stock reorder list"
+      }
+    ],
+    "resume": {
+      "heading": "FrostHub – Sales Forecasting and Stock Optimization System",
+      "role": "Thesis Project Contributor",
+      "bullets": [
+        "Cleaned and standardized 172,056 company sales records using Python and pandas; generated CSV inputs for a forecasting and inventory optimization system.",
+        "Performed manual functional testing of system features and user workflows, identifying and reporting issues to the team.",
+        "Contributed to UI/UX design, the sales forecasting and inventory workflows, and the thesis manuscript."
+      ]
+    },
+    "cover_caption": "Sales forecast"
+  },
+  {
+    "title": "Walleft",
+    "when": "Dec 2026 – Present",
+    "kind": "Personal project",
+    "role": "Personal project, built with AI-assisted coding",
+    "summary": "A budget and forecast app that shows how much you can safely spend today.",
+    "problem": "Most budget apps only show what you already spent. People living on an allowance or salary need to know what they can spend now without running short before their next income.",
+    "solution": "Walleft adds up cash, e-wallets and bank accounts, subtracts upcoming bills, keeps a buffer for needs, and turns that into one daily safe-to-spend figure with a 7 to 30 day forecast.",
+    "contribution": [
+      "<b>Planning:</b> came up with the idea and the safe-to-spend approach, and decided on the features, such as accounts, recurring plans, dashboard and tips.",
+      "<b>Development:</b> built it in React and TypeScript using AI-assisted coding with Claude, then reviewed, tested and adjusted what was generated.",
+      "<b>Security and testing:</b> set up per-user data access, automated checks on every push and a works-offline mode that never asks for bank logins."
+    ],
+    "tech": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Postgres (Neon)",
+      "Vercel"
+    ],
+    "result": "Live at walleft.vercel.app.",
+    "image": "images/walleft.webp",
+    "alt": "Walleft home screen showing safe to spend today and a forecast",
+    "live": "https://walleft.vercel.app",
+    "code": "https://github.com/Rapnunu/Walleft",
+    "resume": {
+      "heading": "Walleft – Budget and Cash Flow Forecast App",
+      "role": "Personal Project Developer",
+      "bullets": [
+        "Planned and built a budgeting app in React and TypeScript using AI-assisted coding (Claude) that shows a daily safe-to-spend amount and a 30-day forecast.",
+        "Set up per-user data security in Postgres, plus automated tests and security checks on every push."
+      ]
+    }
+  },
+  {
+    "title": "DSJourney",
+    "when": "Jul 2026 – Present",
+    "kind": "Personal project",
+    "role": "Personal project, built with AI-assisted coding",
+    "summary": "A web app for planning and tracking a data science learning path.",
+    "problem": "Learning data science means juggling many topics, study sessions and projects, and it is easy to lose sight of overall progress.",
+    "solution": "DSJourney brings a learning roadmap, a study-session log, progress analytics, a readiness score and a project portfolio together in one app.",
+    "contribution": [
+      "<b>Planning:</b> came up with the idea and planned its seven modules, including the roadmap, study sessions, analytics, readiness score and portfolio.",
+      "<b>Development:</b> built it in Next.js and TypeScript using AI-assisted coding in Cursor, with Claude and ChatGPT, then reviewed, tested and adjusted what was generated.",
+      "<b>Deployment:</b> published it on Vercel and keep improving it as I use it."
+    ],
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Vercel",
+      "Cursor"
+    ],
+    "result": "Live and usable at dsjourney.vercel.app.",
+    "image": "images/dsjourney.webp",
+    "alt": "DSJourney home page",
+    "live": "https://dsjourney.vercel.app",
+    "code": "https://github.com/Rapnunu/dsjourney",
+    "resume": {
+      "heading": "DSJourney – Data Science Learning and Progress Tracker",
+      "role": "Personal Project Developer",
+      "bullets": [
+        "Planned and built seven modules in Next.js and TypeScript using AI-assisted coding (Cursor, Claude, ChatGPT), including analytics, study sessions, roadmaps, readiness and portfolio.",
+        "Implemented progress tracking and visual analytics; reviewed, tested and refined the generated code."
+      ]
+    }
+  },
+  {
+    "title": "ResCutes",
+    "when": "Aug – Sep 2026",
+    "kind": "Hackathon · AnimalHack 2026",
+    "role": "Hackathon team member, team YMIR",
+    "summary": "An animal rescue and shelter management platform for the Philippines.",
+    "problem": "Rescuing an animal involves citizens, rescuers, shelters and veterinarians, and the handoffs between them are easy to lose track of.",
+    "solution": "One coordinated workflow from a street report through rescue and medical clearance to adoption, with a web dashboard for shelters and vets and a mobile app for citizens and rescuers.",
+    "contribution": [
+      "<b>Workflow design:</b> co-designed the rescue and shelter management workflows.",
+      "<b>Development:</b> drafted the initial UI and feature code during the hackathon."
+    ],
+    "tech": [
+      "Web dashboard",
+      "Mobile web app",
+      "Team of four"
+    ],
+    "result": "Our team won the Excellence in Teamwork award at AnimalHack 2026.",
+    "image": "images/rescutes.webp",
+    "alt": "ResCutes home page",
+    "live": "https://rescutes.vercel.app",
+    "code": "https://github.com/Rapnunu/ResCutes",
+    "resume": {
+      "heading": "ResCutes – Animal Rescue and Shelter Management Platform",
+      "role": "Hackathon Team Member",
+      "bullets": [
+        "Co-designed rescue and shelter management workflows and drafted initial UI and feature code for hackathon development."
+      ]
+    }
+  }
+]
