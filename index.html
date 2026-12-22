@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raphael Edrian Tan — Portfolio</title>
+<meta name="claude:search" content="A modern chess-themed personal portfolio website on a warm off-white background with brown accents. It opens with a 3D loading scene where minimalist bone-white and black chess pieces hop from the table onto a ivory and charcoal board in a slim charcoal frame with a gold inlay, then White plays e4. The homepage shows the owner's name beside a floating glossy black 3D knight that visitors can drag to rotate, followed by an about section with a photo, projects with cover screenshots, skills, certifications, honors, organizations and a contact form.">
+<meta name="description" content="Raphael Edrian Tan, fourth-year Computer Science (Data Science) student at FEU Tech. Projects, skills, certifications, organizations and contact.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ece8e1;--bg2:#e4dfd6;--bg3:#d9d3c8;--ink:#1c1a17;--muted:#6b6359;--line:rgba(28,26,23,.14);--line2:rgba(28,26,23,.3);--acc:#7d5c14;--accInk:#f8f4ea;--gold:#c9a24a;--dark:#231c17;--darkInk:#efe9df;--glow:#f8f6f2;--ldr:#e7e2d9;--head:"Plus Jakarta Sans",system-ui,sans-serif;--sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16120f;--bg2:#1e1814;--bg3:#29211b;--ink:#efe8dd;--muted:#a99c8b;--line:rgba(239,232,221,.13);--line2:rgba(239,232,221,.3);--acc:#d7b363;--accInk:#1a150d;--gold:#d7b363;--dark:#0e0b09;--glow:#2b2119;--ldr:#15110e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1.5px solid var(--line2);cursor:pointer;background:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}.btn.pri{background:linear-gradient(180deg,#dcb85e,#c19a3f);border-color:#b8913a;color:#1c1a17}.btn.pri:hover{border-color:#8f6d22}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 14px}
+.sample{font-size:13px;color:var(--muted);margin:0 0 20px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+/* Scrollbar: slim gold thumb on the page's own background, in both themes */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#dcb85e,#b8913a);border-radius:999px;border:3px solid var(--bg2);min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#e6c56d,#a9832f)}
+::-webkit-scrollbar-thumb:active{background:var(--acc)}
+::-webkit-scrollbar-corner{background:var(--bg2)}
+.whycard::-webkit-scrollbar{width:8px}.whycard::-webkit-scrollbar-track{background:transparent}.whycard::-webkit-scrollbar-thumb{border-width:2px;border-color:var(--bg)}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#c9a24a var(--bg2);scrollbar-width:thin}}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--acc));pointer-events:none}
+.links a{position:relative}
+.links a.active{color:var(--ink)}
+.links a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--acc)}
+.tilt{will-change:transform;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tilt.moving{transition:transform .08s linear}
+.tilt .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light;z-index:5}
+.tilt.moving .glare{opacity:1}
+.btn{will-change:transform}
+.anim [data-stagger]>*{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 55ms)}
+.anim .steps[data-stagger]>*{transform:translateY(16px)}
+.anim .steps[data-stagger].go>*{transform:none}
+.anim [data-stagger].go>*{opacity:1;transform:none}
+.anim .split2 .w>span{transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.anim .in .split2 .w>span,.anim .split2.in .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){#progress{display:none}.hero::after{display:none}}
+</style>
+<script>{let t=null;try{t=localStorage.getItem("theme")}catch(e){}const r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;else if(r.dataset.theme!=="dark")r.dataset.theme="light";}</script>
+</head>
+<body class="loading">
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ================= 3D LOADING SCREEN ================= -->
+<style>
+#loader{position:fixed;inset:0;z-index:100;background:var(--ldr);transition:opacity .9s ease,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+#stage{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+#stage.on{opacity:1}
+#stage canvas{display:block;width:100%;height:100%}
+.lfoot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:22px clamp(18px,4vw,40px);background:linear-gradient(transparent,color-mix(in srgb,var(--ldr) 92%,transparent));color:var(--muted);font-size:14px}
+.lprog{display:grid;gap:10px;width:min(560px,72vw)}
+.lname{font:700 clamp(34px,5.4vw,64px)/.98 var(--head);letter-spacing:-.04em;color:var(--ink);overflow:hidden;padding-bottom:.06em}
+.lname span{display:inline-block;animation:lrise 1s cubic-bezier(.16,1,.3,1) both}
+.lname span:nth-child(2){animation-delay:.12s}.lname span:nth-child(3){animation-delay:.24s;font-weight:300}
+@keyframes lrise{from{transform:translateY(105%);opacity:0}}
+.lmotto{color:var(--acc);font:500 clamp(14px,1.4vw,16px) var(--head);margin:-2px 0 10px;animation:lfade 1s ease .5s both}
+@keyframes lfade{from{opacity:0;transform:translateY(6px)}}
+.lrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lprog b{font:600 18px/1 var(--head);color:var(--ink);letter-spacing:-.01em}
+.bar{height:2px;background:var(--line)}
+#lbar{height:100%;width:0;background:var(--acc);transition:width .25s}
+#skip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+#skip:hover{border-color:var(--ink)}
+</style>
+<div id="loader" aria-label="Loading">
+  <div id="stage" aria-hidden="true"></div>
+  <div class="lfoot">
+    <div class="lprog">
+      <div class="lname" aria-label="Raphael Edrian Tan"><span>Raphael</span> <span>Edrian</span> <span>Tan</span></div>
+      <div class="lmotto">Every move has a purpose. Every insight tells a story.</div>
+      <div class="lrow" role="status"><b id="lcount">0 / 32</b><span id="lstatus">Unboxing the pieces</span></div>
+      <div class="bar"><div id="lbar"></div></div>
+    </div>
+    <button id="skip" type="button">Skip intro</button>
+  </div>
+</div>
+<noscript><style>#loader{display:none}body.loading{overflow:auto}.reveal{opacity:1;transform:none}</style></noscript>
+
+<!-- ================= NAVIGATION ================= -->
+<style>
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.links{margin-left:auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 19px var(--head);letter-spacing:-.01em}
+.mono{width:54px;height:31px;display:block;flex:none;background:var(--acc);-webkit-mask:url(images/rt-mark.png) center/contain no-repeat;mask:url(images/rt-mark.png) center/contain no-repeat}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--muted)}
+.links a:hover{color:var(--ink);background:var(--bg3)}
+.navr{display:flex;gap:8px;align-items:center;order:3}
+#theme{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;overflow:hidden}
+#theme:hover{border-color:var(--ink)}
+#theme svg{position:absolute;left:50%;top:50%;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .6s cubic-bezier(.6,-.3,.3,1.4),opacity .35s}
+#theme .sun{transform:rotate(-120deg) scale(.2);opacity:0}
+:root[data-theme=dark] #theme .sun{transform:none;opacity:1}
+:root[data-theme=dark] #theme .moon{transform:rotate(120deg) scale(.2);opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+#menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+@media(max-width:1080px){#menu{display:block}.links{position:absolute;top:66px;left:0;right:0;flex-direction:column;padding:8px 16px 18px;background:var(--bg);border-bottom:1px solid var(--line);display:none}.links.open{display:flex}.links a{padding:14px}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Raphael Edrian Tan, back to top"><span class="mono" aria-hidden="true"></span>Raphael Edrian Tan</a>
+    <div class="navr">
+      <button id="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+    <nav class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Certifications &amp; honors</a>
+      <a href="#club">Organizations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO: name + floating 3D knight ================= -->
+<style>
+.hero{position:relative;min-height:calc(100svh - 66px);display:flex;align-items:center;padding:32px 0 48px;overflow:hidden;background:radial-gradient(ellipse 44% 56% at 72% 50%,var(--glow) 0%,transparent 72%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s;background:conic-gradient(color-mix(in srgb,var(--acc) 16%,transparent) 25%,transparent 0 50%,color-mix(in srgb,var(--acc) 16%,transparent) 0 75%,transparent 0) 0 0/72px 72px;-webkit-mask:radial-gradient(300px circle at var(--mx,72%) var(--my,50%),#000 0%,transparent 72%);mask:radial-gradient(300px circle at var(--mx,72%) var(--my,50%),#000 0%,transparent 72%)}
+.hero.lit::after{opacity:1}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;width:100%}
+.hero h1{font-size:clamp(54px,8vw,116px);line-height:.95;letter-spacing:-.04em;font-weight:700;margin-bottom:30px}
+.hero h1 em{font-style:normal;font-weight:300}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block}
+.split .w>span{transform:translateY(108%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+body.ready .split .w>span{transform:none}
+.motto{margin:0 0 22px;color:var(--acc);font:500 clamp(16px,1.6vw,19px)/1.35 var(--head);letter-spacing:-.01em;opacity:0;transform:translateY(10px);transition:opacity .9s ease .15s,transform .9s ease .15s}
+body.ready .motto{opacity:1;transform:none}
+.role i{font-style:normal;color:var(--acc);margin:0 .15em}
+.role{font:500 clamp(19px,2vw,22px)/1.3 var(--head);margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:46ch;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .9s ease .45s,transform .9s ease .45s}
+body.ready .fade{opacity:1;transform:none}
+.kwrap{position:relative;width:100%;max-width:620px;aspect-ratio:1;justify-self:center}
+#knight{position:absolute;inset:0;touch-action:pan-y;cursor:grab;outline-offset:-6px;border-radius:24px}
+.why{position:absolute;z-index:3;top:5%;right:3%;min-height:40px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);color:var(--ink);font:500 14px var(--sans);cursor:pointer;display:flex;align-items:center;gap:8px}
+.why::before{content:"?";width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font:600 12px var(--head)}
+.why:hover{border-color:var(--ink)}
+.whycard{position:absolute;z-index:4;top:calc(5% + 50px);right:3%;width:min(400px,94%);max-height:min(560px,86%);overflow:auto;padding:22px 22px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 24px 60px -20px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.whycard h3{font-size:22px;margin:14px 0 8px}
+.whycard p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.traits{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;font-size:14.5px}
+.traits dt,.traits dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+.traits dt{font-weight:600;white-space:nowrap}
+.traits dd{color:var(--muted)}
+@media(max-width:420px){.traits{grid-template-columns:minmax(0,1fr)}.traits dd{border-top:0;padding-top:0}}
+.whycard .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.kmoves{display:grid;grid-template-columns:repeat(5,22px);width:max-content;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.kmoves i{width:22px;height:22px;display:grid;place-items:center;font-style:normal}
+.kmoves i:nth-child(odd){background:var(--bg3)}.kmoves i:nth-child(even){background:var(--bg2)}
+.kmoves i.t::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.kmoves i.n{background:var(--acc)!important}
+.kmoves i.n svg{width:12px;height:16px;fill:var(--accInk)}
+#knight.grabbing{cursor:grabbing}
+#knight canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#knight .fallback{position:absolute;inset:18%;fill:var(--ink);opacity:.9;display:none}
+#knight.nogl .fallback{display:block}#knight.nogl .hint{display:none}
+.hint{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);white-space:nowrap;pointer-events:none}
+.hint svg{width:34px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.kwrap{order:-1;max-width:380px;margin-bottom:-8px}.hero{min-height:0}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <!-- Your name: the last word is set in a lighter weight. -->
+      <p class="motto">Every move has a purpose. Every insight tells a story.</p>
+      <h1 id="name">Raphael Edrian <em>Tan</em></h1>
+      <div class="fade">
+        <p class="role">Computer Science Student <i>·</i> Data Science Specialization</p>
+        <p class="lead">Fourth-year student at FEU Institute of Technology. I've prepared data for a sales forecasting thesis, built a learning tracker and a budgeting app with AI-assisted coding, and helped build an animal rescue platform at a hackathon.</p>
+        <div class="ctas">
+          <a class="btn pri" href="#about">Get to know me</a>
+          <a class="btn" href="#contact">Let's connect</a>
+        </div>
+      </div>
+    </div>
+    <div class="kwrap">
+    <button class="why fade" id="why" type="button" aria-expanded="false" aria-controls="whycard">Why a knight?</button>
+    <div class="whycard" id="whycard" role="dialog" aria-label="Why a knight?" hidden>
+      <button class="x" id="whyx" type="button" aria-label="Close">×</button>
+      <div class="kmoves" aria-hidden="true"></div>
+      <h3>Why a knight?</h3>
+      <p>The knight is the only piece that can jump over others, and it moves in an L-shape no other piece can copy. It stands for four qualities I try to bring to my work:</p>
+      <dl class="traits">
+        <dt>Adaptability</dt><dd>Finding another approach when circumstances change.</dd>
+        <dt>Perseverance</dt><dd>Continuing despite difficulties and setbacks.</dd>
+        <dt>Critical thinking</dt><dd>Considering possibilities before making decisions.</dd>
+        <dt>Curiosity</dt><dd>Asking questions and seeking to understand how things work.</dd>
+      </dl>
+    </div>
+    <div id="knight" tabindex="0" role="img" aria-label="A 3D chess knight. Drag, or use the arrow keys, to rotate it.">
+      <svg class="fallback" viewBox="0 0 82 112" aria-hidden="true"><path d="M62 92C70 70 66 48 56 30C52 22 48 16 45 11L42 4C38 10 36 14 33 17C24 24 14 36 7 48Q3 55 9 58L18 57C26 56 32 54 35 58C28 68 18 80 18 92ZM12 92H72V99H12ZM5 101H79V110H5Z"/></svg>
+      <div class="hint fade"><svg viewBox="0 0 34 12"><path d="M3 6h28M7 2 3 6l4 4M27 2l4 4-4 4"/></svg>Drag to turn the knight</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAYER STATS ================= -->
+<style>
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:28px clamp(12px,2vw,28px);border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:500 clamp(28px,3.2vw,40px)/1.05 var(--head);letter-spacing:-.03em;margin-bottom:8px}
+.stat span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}}
+</style>
+<section class="stats">
+  <div class="wrap">
+    <div class="sgrid">
+      <div class="stat"><b>172,056</b><span>Sales records I cleaned and standardized for FrostHub, our forecasting thesis</span></div>
+      <div class="stat"><b>Class of 2027</b><span>BS Computer Science, FEU Tech</span></div>
+      <div class="stat"><b>7 modules</b><span>In DSJourney, a data science learning tracker I planned and built with AI-assisted coding</span></div>
+      <div class="stat"><b>3 certifications</b><span>From Cisco, PMI and Certiport</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- shared section styles -->
+<style>
+.sec{position:relative;overflow:clip;padding:clamp(72px,10vw,128px) 0}
+.sec>.wrap{position:relative;z-index:1}
+.sec::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 60% at 100% 0%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%),radial-gradient(45% 55% at 0% 100%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%)}
+.sec:nth-of-type(even)::before{background:radial-gradient(55% 60% at 0% 0%,color-mix(in srgb,var(--gold) 15%,transparent),transparent 70%),radial-gradient(45% 55% at 100% 100%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%)}
+.sec.alt::after{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 25%,transparent 0 50%,color-mix(in srgb,var(--ink) 5%,transparent) 0 75%,transparent 0) 0 0/64px 64px;-webkit-mask:linear-gradient(120deg,transparent 30%,#000 100%);mask:linear-gradient(120deg,transparent 30%,#000 100%)}
+:root[data-theme=dark] .sec::before{opacity:.9}
+:root[data-theme=dark] .sec.alt::after{background-image:conic-gradient(color-mix(in srgb,var(--gold) 6%,transparent) 25%,transparent 0 50%,color-mix(in srgb,var(--gold) 6%,transparent) 0 75%,transparent 0)}
+.sec.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{font-size:clamp(42px,6vw,76px);letter-spacing:-.03em}
+.head p{color:var(--muted);margin:0;max-width:48ch}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<!-- ================= ABOUT ================= -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.photo{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--bg3);border:1px solid var(--line);position:sticky;top:96px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.blank{display:grid;place-items:center;background:conic-gradient(var(--bg3) 25%,var(--bg2) 0 50%,var(--bg3) 0 75%,var(--bg2) 0) 0 0/56px 56px}
+.photo.blank span{width:132px;height:132px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font:600 46px/1 var(--head);letter-spacing:-.03em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:28px!important}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.about h2{font-size:clamp(42px,6vw,76px);letter-spacing:-.03em;margin-bottom:28px}
+.about .big{font:400 clamp(21px,2.2vw,26px)/1.45 var(--head);letter-spacing:-.015em;margin:0 0 20px}
+.about p{margin:0 0 16px;max-width:58ch}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.facts span{color:var(--muted);font-size:15px}
+.facts b{font-weight:500}
+.facts small{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.photo{position:relative;top:0;max-width:420px}}
+</style>
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="photo reveal" id="photo"><img src="images/raphael.webp" alt="Portrait of Raphael Edrian Tan">
+    </div>
+    <div class="reveal">
+      <p class="kicker">The opening</p>
+      <h2>About me</h2>
+      <p class="big">I'm a fourth-year BS Computer Science student specializing in Data Science at FEU Institute of Technology. I enjoy working with data, understanding how systems work, and finding ways to solve problems through technology.</p>
+      <p>Through my academic projects, I've gained experience in data preprocessing, forecasting and system development. I'm also interested in exploring cybersecurity, and I keep expanding my technical knowledge.</p>
+      <p>Outside academics, I play chess and online games. Chess has shaped how I approach challenges: I think through my options, adapt when things don't go as planned, and learn from my mistakes.</p>
+      <ul class="facts" data-stagger>
+      <li><span>Education</span><div><b>BS Computer Science, Data Science</b><small>FEU Institute of Technology · <a href="#education" style="color:inherit">see Education</a></small></div></li>
+      <li><span>Focus</span><div><b>Data science and analytics</b><small>Also exploring cybersecurity</small></div></li>
+      <li><span>Strengths</span><div><b>Attention to detail</b><small>Problem-solving, critical thinking, adaptability</small></div></li>
+      <li><span>Based in</span><div><b>Antipolo City, Rizal</b><small>Philippines</small></div></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.school{padding:clamp(24px,3vw,36px);border-radius:22px;background:var(--bg);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:0 24px 50px -34px rgba(0,0,0,.45)}
+.school .yrs{display:inline-block;font:600 14px var(--head);color:var(--acc);padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);margin-bottom:18px}
+.school h3{font-size:clamp(26px,2.8vw,34px);letter-spacing:-.025em;margin-bottom:6px}
+.school .deg{font:500 19px/1.4 var(--head);margin:0 0 4px}
+.school .spec{color:var(--muted);margin:0 0 22px}
+.school ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.school li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--muted);font-size:16px}
+.school li::before{content:"";width:9px;height:9px;margin-top:9px;transform:rotate(45deg);background:var(--acc)}
+.school li b{color:var(--ink);font-weight:600}
+.steps{position:relative;list-style:none;margin:0;padding:0 0 0 44px;display:grid;gap:26px}
+.steps::after{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:2px;background:var(--line2)}
+.steps::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:2px;z-index:1;background:linear-gradient(var(--gold),var(--acc));transform-origin:top;transform:scaleY(var(--p,1))}
+.steps li::before{transition:background .4s,transform .4s,box-shadow .4s}
+.anim .steps li:not(.on)::before{border-color:var(--line2)}
+.steps li.on::before{background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent)}
+.steps li{position:relative}
+.steps li::before{content:"";position:absolute;z-index:2;left:-38px;top:4px;width:16px;height:16px;border-radius:3px;transform:rotate(45deg);background:var(--bg2);border:2px solid var(--acc)}
+.steps li.now::before{background:var(--acc)}
+.steps .when{font:600 14px var(--head);color:var(--acc)}
+.steps b{display:block;font:600 19px/1.35 var(--head);margin:2px 0}
+.steps span{color:var(--muted);font-size:16px}
+.jh{font-size:22px;margin:4px 0 22px}
+.vc{display:inline-flex;margin-top:6px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);background:none;color:var(--acc);font:600 13px var(--head);cursor:zoom-in;align-items:center}
+.vc:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec alt" id="education">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>Education</h2></div>
+      <p>My degree, and the milestones along the way.</p>
+    </div>
+    <div class="edu">
+      <div class="school reveal">
+        <span class="yrs">Aug 2023 – 2027</span>
+        <h3>FEU Institute of Technology</h3>
+        <p class="deg">Bachelor of Science in Computer Science</p>
+        <p class="spec">Specialization in Data Science · Fourth year</p>
+        <ul>
+          <li><span><b>Dean's Lister (Bronze)</b>, 1st term, SY 2025–2026, College of Computer Studies and Multimedia Arts</span></li>
+          <li><span><b>Thesis:</b> FrostHub, a sales forecasting and stock optimization system</span></li>
+          <li><span><b>Member</b> of FEU Tech ACM since my first year, and of JPCS from 2024 to 2025</span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+      <h3 class="jh">My journey so far</h3>
+      <ol class="steps" data-stagger>
+        <li><span class="when">Aug 2023</span><b>Started BS Computer Science</b><span>Began my degree at FEU Institute of Technology, specializing in Data Science.</span></li>
+        <li><span class="when">Sep 2023</span><b>Joined FEU Tech ACM</b><span>The Computer Science student chapter of the Association for Computing Machinery.</span></li>
+        <li><span class="when">Jul 2025</span><b>Certified in Python</b><span>Information Technology Specialist in Python, from Certiport.</span></li>
+        <li><span class="when">Dec 2025</span><b>Dean's Lister (Bronze)</b><span>Awarded the Dean's Bronze Certificate for the 1st term of SY 2025–2026.</span> <button class="vc" type="button" data-src="images/award-deans.webp" data-cap="Dean's Bronze Certificate">View certificate</button></li>
+        <li><span class="when">Dec 2025</span><b>Began our thesis</b><span>FrostHub, a sales forecasting and stock optimization system.</span></li>
+        <li><span class="when">Aug – Sep 2026</span><b>AnimalHack 2026</b><span>Our team won Excellence in Teamwork for ResCutes.</span> <button class="vc" type="button" data-src="images/award-animalhack.webp" data-cap="Excellence in Teamwork, AnimalHack 2026">View certificate</button></li>
+        <li><span class="when">Dec 2026</span><b>Introduction to Cybersecurity</b><span>Completed through the Cisco Networking Academy.</span> <button class="vc" type="button" data-src="images/cert-cisco.webp" data-cap="Introduction to Cybersecurity">View certificate</button></li>
+        <li class="now"><span class="when">2027</span><b>Graduation</b><span>Expected completion of my degree.</span></li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<style>
+.rows{border-top:1px solid var(--line)}
+.prj{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:28px clamp(28px,4vw,56px);padding:52px 0;border-bottom:1px solid var(--line);align-items:start}
+.pmedia{position:sticky;top:96px}
+.sum{font:500 clamp(17px,1.6vw,19px)/1.5 var(--head);color:var(--ink)!important;margin:4px 0 0!important}
+.case{margin:22px 0 0;border-top:1px solid var(--line)}
+.case>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.case dt{font:600 14px/1.6 var(--head);color:var(--acc)}
+.case dd{margin:0;color:var(--muted);font-size:16px}
+.case dd p{margin:0}
+.case dd ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.case dd li::marker{color:var(--acc)}
+.case dd b{color:var(--ink);font-weight:600}
+.pbody .plinks{margin-top:18px}
+button.cover{width:100%;cursor:zoom-in;font:inherit;color:inherit}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.shot{display:grid;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in;text-align:left;font:inherit;color:inherit;transition:border-color .25s,transform .25s}
+.shot:hover{border-color:var(--acc);transform:translateY(-2px)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.shot span{font:600 12px var(--head);padding:6px 9px;color:var(--muted)}
+.shotnote{font-size:13px!important;color:var(--muted);margin:8px 0 0!important}
+.tnote{font-size:14px;margin:8px 0 0!important}
+@media(max-width:600px){.case>div{grid-template-columns:minmax(0,1fr)}}
+.cover{display:block;position:relative;aspect-ratio:16/10;padding:10px;border-radius:18px;background:var(--bg);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 25%,transparent) inset,0 22px 44px -28px rgba(0,0,0,.45);text-decoration:none;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.cover img{border-radius:10px;border:1px solid var(--line)}
+a.cover:hover{border-color:var(--acc)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover.blank{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,32px);color:var(--darkInk);background:radial-gradient(ellipse 80% 90% at 85% 10%,#6e4a30 0%,rgba(110,74,48,0) 62%),conic-gradient(#2a221c 25%,#231c17 0 50%,#2a221c 0 75%,#231c17 0) 0 0/48px 48px}
+.cover.blank b{font:600 clamp(34px,4.4vw,54px)/1 var(--head);letter-spacing:-.04em}
+.cover.blank span{color:#bfb3a3;font-size:15px;margin-top:10px;max-width:34ch}
+.num{display:block;font:400 15px var(--head);color:var(--muted);margin-bottom:10px}
+.prj .meta{display:grid;gap:14px;justify-items:start;margin-top:20px}
+.prj h3{font-size:clamp(26px,3vw,34px);margin-bottom:10px;letter-spacing:-.03em}
+.prj p{color:var(--muted);margin:0;max-width:56ch}
+.prj .rl{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+.pts{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px;display:grid;gap:7px;max-width:60ch}
+.pts li::marker{color:var(--acc)}
+.yr{font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.plinks{display:flex;flex-wrap:wrap;gap:20px;font-weight:600;font-size:15px}
+.plinks a{text-decoration:none;border-bottom:1.5px solid var(--acc);padding:4px 0}
+@media(max-width:820px){.prj{grid-template-columns:minmax(0,1fr);padding:32px 0}.pmedia{position:static}}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="kicker">The middlegame</p><h2>Projects</h2></div>
+      <p>For each project: the problem, what we built, what I personally did, and the result.</p>
+    </div>
+    <div class="rows" id="proj-list">
+      <article class="prj reveal">
+        <div class="pmedia"><button class="cover" type="button" data-src="images/fh-forecast.webp" data-cap="FrostHub · Sales forecast" aria-label="View the FrostHub sales forecast screen"><img src="images/frosthub.webp" alt="FrostHub sales forecast screen" loading="lazy"></button><div class="shots" aria-label="Screenshots"><button class="shot" type="button" data-src="images/fh-dashboard.webp" data-cap="FrostHub · Dashboard"><img src="images/fh-dashboard.webp" alt="FrostHub dashboard screen" loading="lazy"><span>Dashboard</span></button><button class="shot" type="button" data-src="images/fh-to-order.webp" data-cap="FrostHub · Stock reorder list"><img src="images/fh-to-order.webp" alt="FrostHub stock reorder list screen" loading="lazy"><span>Stock reorder list</span></button></div><p class="shotnote">Screens from the system. Tap one to enlarge.</p></div>
+        <div class="pbody">
+          <span class="num">01 · Thesis · Team of four · Dec 2025 – Present</span>
+          <h3>FrostHub</h3>
+          <p class="rl">Thesis project contributor</p>
+          <p class="sum">Sales forecasting with stock optimization for a frozen meat business.</p>
+          <dl class="case"><div><dt>Problem</dt><dd><p>The business restocked by hand, which led to overstocking and spoilage, and had no clear view of its sales trends.</p></dd></div><div><dt>Solution</dt><dd><p>A web system that forecasts weekly sales using a hybrid SARIMA–XGBoost model and recommends how much stock to reorder.</p></dd></div><div><dt>My contribution</dt><dd><ul><li><b>Data preparation:</b> cleaned and standardized 172,056 sales records with Python and pandas for the forecasting model.</li><li><b>Functional testing:</b> manually tested the system's features and workflows and reported issues to the team.</li><li><b>Design:</b> contributed to the UI/UX and the forecasting and inventory workflows.</li><li><b>Research:</b> helped write the thesis manuscript.</li></ul></dd></div><div><dt>Built with</dt><dd><div class="tags"><span>Python</span><span>pandas</span><span>XGBoost</span><span>Flask</span><span>PHP</span><span>MariaDB</span></div></dd></div></dl>
+          
+        </div>
+      </article>
+      <article class="prj reveal">
+        <div class="pmedia"><a class="cover" href="https://walleft.vercel.app" target="_blank" rel="noopener" aria-label="Open Walleft"><img src="images/walleft.webp" alt="Walleft home screen showing safe to spend today and a forecast" loading="lazy"></a></div>
+        <div class="pbody">
+          <span class="num">02 · Personal project · Dec 2026 – Present</span>
+          <h3>Walleft</h3>
+          <p class="rl">Personal project, built with AI-assisted coding</p>
+          <p class="sum">A budget and forecast app that shows how much you can safely spend today.</p>
+          <dl class="case"><div><dt>Problem</dt><dd><p>Most budget apps only show what you already spent. People living on an allowance or salary need to know what they can spend now without running short before their next income.</p></dd></div><div><dt>Solution</dt><dd><p>Walleft adds up cash, e-wallets and bank accounts, subtracts upcoming bills, keeps a buffer for needs, and turns that into one daily safe-to-spend figure with a 7 to 30 day forecast.</p></dd></div><div><dt>My contribution</dt><dd><ul><li><b>Planning:</b> came up with the idea and the safe-to-spend approach, and decided on the features, such as accounts, recurring plans, dashboard and tips.</li><li><b>Development:</b> built it in React and TypeScript using AI-assisted coding with Claude, then reviewed, tested and adjusted what was generated.</li><li><b>Security and testing:</b> set up per-user data access, automated checks on every push and a works-offline mode that never asks for bank logins.</li></ul></dd></div><div><dt>Built with</dt><dd><div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Postgres (Neon)</span><span>Vercel</span></div></dd></div><div><dt>Result</dt><dd><p>Live at walleft.vercel.app.</p></dd></div></dl>
+          <div class="plinks"><a href="https://walleft.vercel.app" target="_blank" rel="noopener">walleft.vercel.app ↗</a><a href="https://github.com/Rapnunu/Walleft" target="_blank" rel="noopener">Source code ↗</a></div>
+        </div>
+      </article>
+      <article class="prj reveal">
+        <div class="pmedia"><a class="cover" href="https://dsjourney.vercel.app" target="_blank" rel="noopener" aria-label="Open DSJourney"><img src="images/dsjourney.webp" alt="DSJourney home page" loading="lazy"></a></div>
+        <div class="pbody">
+          <span class="num">03 · Personal project · Jul 2026 – Present</span>
+          <h3>DSJourney</h3>
+          <p class="rl">Personal project, built with AI-assisted coding</p>
+          <p class="sum">A web app for planning and tracking a data science learning path.</p>
+          <dl class="case"><div><dt>Problem</dt><dd><p>Learning data science means juggling many topics, study sessions and projects, and it is easy to lose sight of overall progress.</p></dd></div><div><dt>Solution</dt><dd><p>DSJourney brings a learning roadmap, a study-session log, progress analytics, a readiness score and a project portfolio together in one app.</p></dd></div><div><dt>My contribution</dt><dd><ul><li><b>Planning:</b> came up with the idea and planned its seven modules, including the roadmap, study sessions, analytics, readiness score and portfolio.</li><li><b>Development:</b> built it in Next.js and TypeScript using AI-assisted coding in Cursor, with Claude and ChatGPT, then reviewed, tested and adjusted what was generated.</li><li><b>Deployment:</b> published it on Vercel and keep improving it as I use it.</li></ul></dd></div><div><dt>Built with</dt><dd><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Vercel</span><span>Cursor</span></div></dd></div><div><dt>Result</dt><dd><p>Live and usable at dsjourney.vercel.app.</p></dd></div></dl>
+          <div class="plinks"><a href="https://dsjourney.vercel.app" target="_blank" rel="noopener">dsjourney.vercel.app ↗</a></div>
+        </div>
+      </article>
+      <article class="prj reveal">
+        <div class="pmedia"><a class="cover" href="https://rescutes.vercel.app" target="_blank" rel="noopener" aria-label="Open ResCutes"><img src="images/rescutes.webp" alt="ResCutes home page" loading="lazy"></a></div>
+        <div class="pbody">
+          <span class="num">04 · Hackathon · AnimalHack 2026 · Aug – Sep 2026</span>
+          <h3>ResCutes</h3>
+          <p class="rl">Hackathon team member, team YMIR</p>
+          <p class="sum">An animal rescue and shelter management platform for the Philippines.</p>
+          <dl class="case"><div><dt>Problem</dt><dd><p>Rescuing an animal involves citizens, rescuers, shelters and veterinarians, and the handoffs between them are easy to lose track of.</p></dd></div><div><dt>Solution</dt><dd><p>One coordinated workflow from a street report through rescue and medical clearance to adoption, with a web dashboard for shelters and vets and a mobile app for citizens and rescuers.</p></dd></div><div><dt>My contribution</dt><dd><ul><li><b>Workflow design:</b> co-designed the rescue and shelter management workflows.</li><li><b>Development:</b> drafted the initial UI and feature code during the hackathon.</li></ul></dd></div><div><dt>Built with</dt><dd><div class="tags"><span>Web dashboard</span><span>Mobile web app</span><span>Team of four</span></div></dd></div><div><dt>Result</dt><dd><p>Our team won the Excellence in Teamwork award at AnimalHack 2026.</p></dd></div></dl>
+          <div class="plinks"><a href="https://rescutes.vercel.app" target="_blank" rel="noopener">rescutes.vercel.app ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec alt" id="skills">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>Skills</h2></div>
+      <p>The languages and tools I've used in my projects, and the strengths I bring to a team.</p>
+    </div>
+    <div class="rows reveal" id="skill-list">
+      <div class="kit"><h3>Programming &amp; databases</h3><div class="chips" data-stagger><span>Python</span><span>SQL</span><span>TypeScript</span></div></div>
+      <div class="kit"><h3>Data analysis &amp; visualization</h3><div class="chips" data-stagger><span>pandas</span><span>NumPy</span><span>Microsoft Excel</span><span>Tableau</span><span>Matplotlib</span><span>Seaborn</span><span>Data cleaning &amp; preprocessing</span></div></div>
+      <div class="kit"><h3>Development tools</h3><div class="chips" data-stagger><span>Jupyter Notebook</span><span>Google Colab</span><span>Git</span><span>GitHub</span><span>Next.js</span></div></div>
+      <div class="kit"><h3>Testing</h3><div class="chips" data-stagger><span>Manual functional testing</span><span>Workflow testing</span><span>Issue reporting</span></div></div>
+      <div class="kit"><h3>AI-assisted development</h3><div class="chips" data-stagger><span>Cursor</span><span>Claude</span><span>ChatGPT</span></div></div>
+      <div class="kit"><h3>Strengths</h3><div class="chips" data-stagger><span>Attention to detail</span><span>Problem-solving</span><span>Critical thinking</span><span>Adaptability</span><span>Perseverance</span><span>Curiosity</span><span>Communication</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS & HONORS (tabbed box) ================= -->
+<style>
+.panel{border-radius:26px;background:var(--bg);border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));box-shadow:0 30px 60px -40px rgba(0,0,0,.45);padding:clamp(14px,2.4vw,28px)}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin-bottom:clamp(18px,2.4vw,28px)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border:0;border-radius:12px;background:none;color:var(--muted);font:600 16px var(--head);cursor:pointer;transition:background .25s,color .25s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#dcb85e,#c19a3f);color:#1c1a17;box-shadow:0 6px 16px -8px rgba(120,90,20,.6)}
+.tab i{font-style:normal;font-size:13px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 14%,transparent)}
+.tp{animation:tpin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tpin{from{opacity:0;transform:translateY(8px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.cred{display:flex;flex-direction:column;border-radius:18px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.cred:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.cred .thumb{display:block;width:100%;aspect-ratio:4/3;padding:10px;border:0;border-bottom:1px solid var(--line);background:var(--bg3);cursor:zoom-in}
+.cred .thumb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px;box-shadow:0 8px 20px -12px rgba(0,0,0,.5);transition:transform .4s}
+.cred:hover .thumb img{transform:scale(1.03)}
+.cred .ct{padding:16px 18px 18px;display:grid;gap:4px}
+.cred .when{font:600 13px var(--head);color:var(--acc)}
+.cred b{font:600 17px/1.35 var(--head)}
+.cred .sub{color:var(--muted);font-size:15px;line-height:1.5}
+.kit{display:grid;grid-template-columns:240px minmax(0,1fr);gap:10px 32px;padding:20px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+#skill-list{border-top:1px solid var(--line)}
+#skill-list .kit{padding:24px 0}
+.kit h3{font-size:19px;letter-spacing:-.015em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;padding:7px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}.tab{padding:0 14px;font-size:15px}}
+#lb{border:0;padding:0;background:none;max-width:min(1100px,94vw);max-height:92vh;overflow:visible}
+#lb::backdrop{background:rgba(20,16,13,.78);backdrop-filter:blur(4px)}
+#lb img{display:block;max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#lb p{color:#efe9df;text-align:center;margin:12px 0 0;font-size:15px}
+#lb button{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#efe9df;color:#1c1a17;font-size:22px;cursor:pointer}
+</style>
+<section class="sec" id="credentials">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>Certifications &amp; honors</h2></div>
+      <p>Certifications I've earned and recognition I've received. Switch between them with the tabs, and tap a certificate to see it in full.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="tabs" role="tablist" aria-label="Certifications and honors">
+        <button class="tab" role="tab" id="t-certs" aria-controls="p-certs" aria-selected="true">Certifications <i id="n-certs">3</i></button>
+        <button class="tab" role="tab" id="t-honors" aria-controls="p-honors" aria-selected="false" tabindex="-1">Honors &amp; awards <i id="n-honors">2</i></button>
+      </div>
+      <div class="tp" role="tabpanel" id="p-certs" aria-labelledby="t-certs"><div class="cards" id="cert-list" data-stagger>
+        <article class="cred"><button class="thumb" type="button" data-src="images/cert-cisco.webp" data-cap="Introduction to Cybersecurity" aria-label="View the Introduction to Cybersecurity certificate"><img src="images/cert-cisco.webp" alt="" loading="lazy"></button>
+          <div class="ct"><span class="when">Dec 2026</span><b>Introduction to Cybersecurity</b><span class="sub">Cisco Networking Academy, through FEU Institute of Technology</span></div></article>
+        <article class="cred"><button class="thumb" type="button" data-src="images/cert-pmi.webp" data-cap="Project Management Ready" aria-label="View the Project Management Ready certificate"><img src="images/cert-pmi.webp" alt="" loading="lazy"></button>
+          <div class="ct"><span class="when">Mar 2026</span><b>Project Management Ready</b><span class="sub">Project Management Institute (PMI) · Valid until Mar 2031</span></div></article>
+        <article class="cred"><button class="thumb" type="button" data-src="images/cert-python.webp" data-cap="Information Technology Specialist in Python" aria-label="View the Information Technology Specialist in Python certificate"><img src="images/cert-python.webp" alt="" loading="lazy"></button>
+          <div class="ct"><span class="when">Jul 2025</span><b>Information Technology Specialist in Python</b><span class="sub">Certiport · Valid until Jul 2030</span></div></article>
+    </div></div>
+      <div class="tp" role="tabpanel" id="p-honors" aria-labelledby="t-honors" hidden><div class="cards" id="honor-list" data-stagger>
+        <article class="cred"><button class="thumb" type="button" data-src="images/award-animalhack.webp" data-cap="Excellence in Teamwork, AnimalHack 2026" aria-label="View the Excellence in Teamwork, AnimalHack 2026 certificate"><img src="images/award-animalhack.webp" alt="" loading="lazy"></button>
+          <div class="ct"><span class="when">2026</span><b>Excellence in Teamwork, AnimalHack 2026</b><span class="sub">Awarded to our team, YMIR, for ResCutes.</span></div></article>
+        <article class="cred"><button class="thumb" type="button" data-src="images/award-deans.webp" data-cap="Dean&#x27;s Bronze Certificate" aria-label="View the Dean&#x27;s Bronze Certificate certificate"><img src="images/award-deans.webp" alt="" loading="lazy"></button>
+          <div class="ct"><span class="when">Dec 2025</span><b>Dean&#x27;s Bronze Certificate</b><span class="sub">Dean&#x27;s Lister, 1st term, SY 2025–2026. College of Computer Studies and Multimedia Arts, FEU Tech.</span></div></article>
+    </div></div>
+    </div>
+  </div>
+</section>
+<dialog id="lb" aria-label="Certificate"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
+<!-- ================= ORGANIZATIONS ================= -->
+<style>
+.org{display:grid;grid-template-columns:150px minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:8px 36px;padding:30px 0;border-bottom:1px solid var(--line)}
+.org .per{color:var(--muted);font-size:15px;padding-top:6px}
+.org h3{font-size:clamp(23px,2.6vw,29px);letter-spacing:-.03em}
+.org .rl{display:block;color:var(--acc);font-weight:600;font-size:15px;margin-top:6px}
+.org p{margin:0;color:var(--muted)}
+.oname{display:flex;gap:18px;align-items:center}
+.logo{flex:none;width:92px;aspect-ratio:1;padding:4px;border-radius:50%;background:var(--bg);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:0 14px 30px -22px rgba(0,0,0,.45);display:grid;place-items:center;font:600 15px var(--head);color:var(--acc);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+@media(max-width:820px){.org{grid-template-columns:minmax(0,1fr)}.org .per{padding:0}}
+</style>
+<section class="sec alt" id="club">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>Organizations &amp; affiliations</h2></div>
+      <p>Student computing organizations at FEU Tech that I'm part of.</p>
+    </div>
+    <div class="rows" id="org-list">
+      <article class="org reveal">
+        <span class="per">Sep 2023 – Present</span>
+        <div class="oname"><span class="logo"><img src="images/org-acm.webp" alt="FEU Tech Association for Computing Machinery (ACM) logo"></span><div><h3>FEU Tech Association for Computing Machinery (ACM)</h3><span class="rl">Member</span></div></div>
+        <p></p>
+      </article>
+      <article class="org reveal">
+        <span class="per">Sep 2024 – Jul 2025</span>
+        <div class="oname"><span class="logo"><img src="images/org-jpcs.webp" alt="FEU Tech Junior Philippine Computer Society (JPCS) logo"></span><div><h3>FEU Tech Junior Philippine Computer Society (JPCS)</h3><span class="rl">Member</span></div></div>
+        <p></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<style>
+.contact{position:relative;overflow:hidden;background:var(--dark);color:var(--darkInk);--ink:#efe9df;--muted:#b3a696;--line:rgba(239,233,223,.16);--bg:#1b1511;--bg2:#2b231d;--acc:#d7b363;--accInk:#231c17;padding:clamp(80px,11vw,140px) 0}
+.contact .ghost{position:absolute;right:-4%;bottom:-6%;height:min(110%,620px);fill:rgba(239,233,223,.04);pointer-events:none}
+.cgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,90px)}
+.contact h2{font-size:clamp(58px,8.5vw,116px);letter-spacing:-.04em;font-weight:700;margin-bottom:22px}
+.contact .lead{max-width:42ch}
+.email{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:6px 0 30px}
+.email a{font:500 clamp(22px,2.8vw,32px) var(--head);letter-spacing:-.02em;overflow-wrap:anywhere;text-decoration-color:var(--acc);text-underline-offset:6px}
+#copy{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-weight:500;font-size:15px}
+.socials a:hover{border-color:var(--ink)}
+.rcard{display:grid;gap:14px;justify-items:start;align-self:start;background:var(--bg2);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:22px;padding:clamp(24px,3vw,36px)}
+.rcard .doc{width:44px;height:55px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.rcard h3{font-size:28px}
+.rcard p{margin:0;color:var(--muted)}
+.rcard .rview{color:var(--ink);font-weight:600;font-size:15px;text-decoration-color:var(--acc);text-underline-offset:4px;padding:6px 0}
+.rcard small{color:var(--muted);font-size:13px}
+label{display:grid;gap:7px;font-size:14px;font-weight:500;color:var(--muted)}
+input,textarea{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+form .btn{justify-content:center}
+#fnote{font-size:13px;color:var(--muted);margin:0;min-height:1.2em}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:#16110d;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:24px;padding-bottom:24px}
+</style>
+<section class="contact" id="contact">
+
+  <div class="wrap cgrid">
+    <div class="reveal">
+      <p class="kicker">The endgame</p>
+      <h2>Your move.</h2>
+      <p class="lead" style="color:var(--muted)">Want to talk about data, cybersecurity or chess, or just say hello? I'd love to connect. Send me a message and I'll get back to you.</p>
+      <div class="email"><a id="email-link" href="mailto:raphaeledriantan@gmail.com">raphaeledriantan@gmail.com</a><button id="copy" type="button">Copy email</button></div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/raphael-edrian-tan" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <!-- Add when ready:
+        <a href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.chess.com/member/your-handle" target="_blank" rel="noopener">Chess.com ↗</a>
+        -->
+      </div>
+    </div>
+    <div class="rcard reveal">
+      <svg class="doc" viewBox="0 0 48 60" aria-hidden="true"><path d="M6 2h26l14 14v38a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z"/><path d="M32 2v14h14"/><path d="M12 30h24M12 38h24M12 46h16"/></svg>
+      <h3>My resume</h3>
+      <p>Everything on this page in one page: education, projects, skills and certifications.</p>
+      <a class="btn pri" href="files/Raphael_Edrian_Tan_Resume.pdf" download="Raphael_Edrian_Tan_Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
+      <a class="rview" href="files/Raphael_Edrian_Tan_Resume.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <small>PDF · 1 page</small>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Raphael Edrian Tan</span><span>Checkmate. Thanks for visiting.</span></div></footer>
+
+<!-- ================= PAGE CONTENT + LOADER CONTROL ================= -->
+<script>
+{
+const EMAIL = "raphaeledriantan@gmail.com";   // used by the Copy email button
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ext = u => ` href="${esc(u)}" target="_blank" rel="noopener"`;
+
+// Tabs (click, or arrow keys to move between them)
+const tabs = [...document.querySelectorAll(".tab")];
+const showTab = (t, focus) => {
+  tabs.forEach(x => {
+    const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    const panel = $(x.getAttribute("aria-controls")); panel.hidden = !on;
+    if (on) { panel.classList.remove("tp"); const st = panel.querySelector("[data-stagger]"); if (st) st.classList.remove("go"); void panel.offsetWidth; panel.classList.add("tp"); if (st) st.classList.add("go"); }
+  });
+  if (focus) t.focus();
+};
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => showTab(t));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); showTab(tabs[(i + 1) % tabs.length], true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); showTab(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+  });
+});
+
+// Certificate viewer
+const lb = $("lb");
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-src]"); if (!t) return;
+  $("lbimg").src = t.dataset.src; $("lbimg").alt = t.dataset.cap + " certificate"; $("lbcap").textContent = t.dataset.cap;
+  if (lb.showModal) lb.showModal(); else window.open(t.dataset.src, "_blank");
+});
+$("lbx").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+// "Why a knight?" card, with a little board showing the knight's moves
+const why = $("why"), card = $("whycard");
+card.querySelector(".kmoves").innerHTML = Array.from({ length: 25 }, (_, i) => {
+  const r = Math.floor(i / 5) - 2, c = (i % 5) - 2;
+  if (!r && !c) return `<i class="n"><svg viewBox="0 0 82 112"><path d="M62 92C70 70 66 48 56 30C52 22 48 16 45 11L42 4C38 10 36 14 33 17C24 24 14 36 7 48Q3 55 9 58L18 57C26 56 32 54 35 58C28 68 18 80 18 92ZM12 92H72V99H12ZM5 101H79V110H5Z"/></svg></i>`;
+  return `<i class="${Math.abs(r * c) === 2 ? "t" : ""}"></i>`;
+}).join("");
+const setWhy = open => { card.hidden = !open; why.setAttribute("aria-expanded", open); };
+why.addEventListener("click", e => { e.stopPropagation(); setWhy(card.hidden); });
+$("whyx").addEventListener("click", () => { setWhy(false); why.focus(); });
+document.addEventListener("click", e => { if (!card.hidden && !card.contains(e.target) && e.target !== why) setWhy(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) setWhy(false); });
+
+$("yr").textContent = new Date().getFullYear();
+
+/* ---------- Name: split into words so they can rise into place ---------- */
+const h1 = $("name");
+[...h1.childNodes].forEach(n => {
+  if (n.nodeType === 3) {
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+      const w = document.createElement("span"); w.className = "w";
+      const s = document.createElement("span"); s.textContent = part; w.appendChild(s); frag.appendChild(w);
+    });
+    n.replaceWith(frag);
+  } else {
+    const w = document.createElement("span"); w.className = "w";
+    const s = document.createElement("span"); n.replaceWith(w); s.appendChild(n); w.appendChild(s);
+  }
+});
+[...h1.querySelectorAll(".w>span")].forEach((s, i) => (s.style.transitionDelay = (0.1 + i * 0.12) + "s"));
+h1.classList.add("split");
+
+/* ---------- Scroll reveal ---------- */
+const revealObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+/* ---------- Mobile menu ---------- */
+const menu = $("menu"), links = $("links");
+menu.addEventListener("click", () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
+links.addEventListener("click", e => { if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+
+/* ---------- Contact ---------- */
+$("copy").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = "Copied"; } catch (err) { e.target.textContent = EMAIL; }
+  setTimeout(() => (e.target.textContent = "Copy email"), 2200);
+});
+
+
+/* ---------- Light / dark mode ---------- */
+const themeBtn = $("theme");
+const syncThemeBtn = () => themeBtn.setAttribute("aria-label", document.documentElement.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+syncThemeBtn();
+themeBtn.addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const apply = () => {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch (e) {}
+    syncThemeBtn();
+    document.dispatchEvent(new CustomEvent("themechange", { detail: t }));
+  };
+  // The new theme spreads out in a circle from the button (where the browser supports it)
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+  const r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+    { duration: 750, easing: "cubic-bezier(.7,0,.25,1)", pseudoElement: "::view-transition-new(root)" }
+  )).catch(() => {});
+});
+
+/* ---------- Loader control (the 3D module below plugs into this) ---------- */
+const L = window.LOADER = { finished: false, started: false, onDive: null, stop: () => {}, knightEnter: () => {} };
+const loaderEl = $("loader");
+function reveal() {
+  loaderEl.classList.add("done");
+  document.body.classList.remove("loading");
+  document.body.classList.add("ready");
+  L.knightEnter();
+}
+L.finish = fast => {
+  if (L.finished) return;
+  L.finished = true;
+  const end = () => { L.stop(); loaderEl.remove(); };
+  if (!fast && L.onDive) { L.onDive(); setTimeout(reveal, 450); setTimeout(end, 1900); }
+  else { reveal(); setTimeout(end, 1000); }
+};
+$("skip").addEventListener("click", () => L.finish(true));
+addEventListener("keydown", e => { if (!L.finished && (e.key === "Escape" || e.key === "Enter")) L.finish(true); });
+// If the 3D code can't start (offline CDN, very old browser), don't keep people waiting
+setTimeout(() => { if (!L.started) { $("knight").classList.add("nogl"); L.finish(true); } }, 4000);
+}
+</script>
+
+<!-- ================= INTERACTIONS ================= -->
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+if (!reduce) document.documentElement.classList.add("anim");
+
+/* Split a heading into words so they can rise in one after another */
+function splitWords(el) {
+  [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { f.appendChild(document.createTextNode(" ")); return; }
+        const w = document.createElement("span"); w.className = "w"; const s = document.createElement("span"); s.textContent = part; w.appendChild(s); f.appendChild(w);
+      });
+      n.replaceWith(f);
+    } else if (n.nodeType === 1) { const w = document.createElement("span"); w.className = "w"; const s = document.createElement("span"); n.replaceWith(w); s.appendChild(n); w.appendChild(s); }
+  });
+  [...el.querySelectorAll(".w>span")].forEach((s, i) => (s.style.transitionDelay = (i * 0.08) + "s"));
+  el.classList.add("split2");
+}
+if (!reduce) document.querySelectorAll(".head h2, .about h2, .contact h2").forEach(splitWords);
+
+/* Number the staggered children, and start them when they scroll into view */
+document.querySelectorAll("[data-stagger]").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
+const stagObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("go"); stagObs.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll("[data-stagger]").forEach(g => stagObs.observe(g));
+
+/* Count the stats up from zero */
+const countObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; countObs.unobserve(e.target);
+  const el = e.target, m = el.textContent.match(/^([\d,]+)(.*)$/); if (!m || reduce) return;
+  const end = +m[1].replace(/,/g, ""), rest = m[2], t0 = performance.now(), dur = 1600;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 4))); el.textContent = v.toLocaleString("en-US") + rest; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: 0.6 });
+document.querySelectorAll(".stat b").forEach(b => countObs.observe(b));
+
+/* Scroll: progress line, active menu link, and the journey line drawing itself */
+const bar = $("progress"), navLinks = [...document.querySelectorAll(".links a")];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const steps = document.querySelector(".steps"), stepItems = steps ? [...steps.children] : [];
+let ticking = false;
+const onScroll = () => {
+  ticking = false;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  let cur = null; sections.forEach(sec => { if (sec.getBoundingClientRect().top < innerHeight * 0.35) cur = sec; });
+  navLinks.forEach(a => a.classList.toggle("active", !!cur && a.getAttribute("href") === "#" + cur.id));
+  if (steps) {
+    const r = steps.getBoundingClientRect(), line = innerHeight * 0.7;
+    steps.style.setProperty("--p", reduce ? 1 : Math.max(0, Math.min(1, (line - r.top) / r.height)));
+    stepItems.forEach(li => li.classList.toggle("on", reduce || li.getBoundingClientRect().top < line));
+  }
+};
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener("resize", onScroll); onScroll();
+
+if (fine && !reduce) {
+  /* Hero: a spotlight that reveals a chessboard under the cursor */
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px");
+    hero.classList.add("lit");
+  });
+  hero.addEventListener("pointerleave", () => hero.classList.remove("lit"));
+
+  /* 3D tilt with a soft glare */
+  const tilt = el => {
+    el.classList.add("tilt"); if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    el.style.overflow = "hidden";
+    const g = document.createElement("span"); g.className = "glare"; el.appendChild(g);
+    const max = el.classList.contains("photo") || el.classList.contains("school") ? 4 : 7;
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add("moving");
+      el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * max}deg) rotateY(${(x - 0.5) * max}deg) translateY(-4px)`;
+      el.style.setProperty("--gx", x * 100 + "%"); el.style.setProperty("--gy", y * 100 + "%");
+    });
+    el.addEventListener("pointerleave", () => { el.classList.remove("moving"); el.style.transform = ""; });
+  };
+  document.querySelectorAll(".cover, .cred, .photo, .school").forEach(tilt);
+
+  /* Magnetic buttons */
+  document.querySelectorAll(".btn").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`; });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+}
+}
+</script>
+
+<!-- ================= 3D (Three.js) ================= -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.149.0/examples/jsm/"}}</script>
+<script type="module">
+import * as W from "three";
+import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+
+const MODEL_URL = "models/knight.fbx";   // your knight model
+W.ColorManagement.legacyMode = false;   // treat colours as the sRGB values you see in CSS
+const L = window.LOADER;
+L.started = true;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeIO = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const V2 = (x, y) => new W.Vector2(x, y);
+
+/* ---------- Surfaces: honed stone and matte graphite, painted on canvas ---------- */
+function stoneCanvas(size, base, dots, seed, amount = 1) {
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const g = c.getContext("2d"), r = seeded(seed);
+  g.fillStyle = base; g.fillRect(0, 0, size, size);
+  for (let i = 0; i < 18; i++) {   // soft clouding
+    const x = r() * size, y = r() * size, rad = size * (0.15 + r() * 0.35);
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, r() > 0.5 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.05)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, size, size);
+  }
+  for (let i = 0; i < size * size * 0.006 * amount; i++) {   // fine speckle
+    g.globalAlpha = 0.15 + r() * 0.5; g.fillStyle = dots[Math.floor(r() * dots.length)];
+    const s = 0.6 + r() * 1.8; g.fillRect(r() * size, r() * size, s, s);
+  }
+  g.globalAlpha = 1;
+  return c;
+}
+function tex(canvas, rep = 1) {
+  const t = new W.CanvasTexture(canvas);
+  t.wrapS = t.wrapT = W.RepeatWrapping; t.repeat.set(rep, rep); t.encoding = W.sRGBEncoding; t.anisotropy = 8; return t;
+}
+function makeEnv(renderer, top = 3.6) {   // soft studio lighting for reflections
+  const pm = new W.PMREMGenerator(renderer), s = new W.Scene();
+  s.add(new W.Mesh(new W.BoxGeometry(20, 12, 20), new W.MeshBasicMaterial({ color: 0x16171a, side: W.BackSide })));
+  const lamp = (w, h, p, k) => {
+    const m = new W.Mesh(new W.PlaneGeometry(w, h), new W.MeshBasicMaterial({ color: new W.Color(0xffffff).multiplyScalar(k), side: W.DoubleSide }));
+    m.position.set(...p); m.lookAt(0, 0, 0); s.add(m);
+  };
+  lamp(9, 3, [0, 5.8, 0], top); lamp(2.5, 7, [-9.5, 2, 2], 2.4); lamp(2.5, 7, [9.5, 2, -3], 1.6); lamp(7, 1.5, [0, 0.6, 9.5], 0.6);
+  const t = pm.fromScene(s, 0.02).texture; pm.dispose(); return t;
+}
+
+/* ---------- Modern piece shapes: smooth turned forms, no beads or ornaments ---------- */
+const arcE = (cx, cy, rx, ry, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [Math.max(0, cx + rx * Math.cos(a)), cy + ry * Math.sin(a)]; });
+const BASE = [[0, 0], [0.3, 0], ...arcE(0.3, 0.022, 0.022, 0.022, -90, 0, 5), [0.322, 0.075], ...arcE(0.3, 0.075, 0.022, 0.022, 0, 90, 5), [0.24, 0.1]];
+const PROF = {
+  p: [...BASE, [0.2, 0.11], [0.16, 0.16], [0.125, 0.25], [0.1, 0.35], [0.088, 0.41], ...arcE(0, 0.52, 0.135, 0.135, -55, 90, 20)],
+  r: [...BASE, [0.21, 0.11], [0.195, 0.16], [0.18, 0.3], [0.175, 0.5], [0.185, 0.6], [0.2, 0.635], ...arcE(0.188, 0.648, 0.012, 0.012, 0, 90, 3), [0, 0.66]],
+  b: [...BASE, [0.2, 0.11], [0.15, 0.16], [0.115, 0.3], [0.095, 0.48], [0.09, 0.54], [0.15, 0.548], [0.152, 0.572], [0.09, 0.58], ...arcE(0, 0.725, 0.125, 0.165, -62, 90, 22), ...arcE(0, 0.92, 0.036, 0.036, -40, 90, 8)],
+  q: [...BASE, [0.21, 0.11], [0.16, 0.16], [0.125, 0.32], [0.105, 0.52], [0.1, 0.66], [0.165, 0.668], [0.167, 0.694], [0.1, 0.702], [0.12, 0.74], [0.205, 0.895], ...arcE(0.193, 0.905, 0.012, 0.012, -30, 90, 4), [0.06, 0.918], ...arcE(0, 0.975, 0.062, 0.062, -65, 90, 14)],
+  k: [...BASE, [0.22, 0.11], [0.17, 0.16], [0.13, 0.34], [0.11, 0.56], [0.105, 0.72], [0.17, 0.728], [0.172, 0.754], [0.105, 0.762], [0.13, 0.8], [0.195, 0.95], ...arcE(0.183, 0.96, 0.012, 0.012, -30, 90, 4), [0, 0.972]]
+};
+const latheCache = {};
+let crenelGeos, crossV, crossH;
+function makePiece(type, mat) {
+  if (!crenelGeos) {
+    crenelGeos = [0, 1, 2, 3].map(i => {
+      const a0 = i * Math.PI / 2 + 0.22, a1 = a0 + Math.PI / 2 - 0.44, s = new W.Shape();
+      s.absarc(0, 0, 0.178, a0, a1, false); s.absarc(0, 0, 0.1, a1, a0, true); s.closePath();
+      const g = new W.ExtrudeGeometry(s, { depth: 0.075, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3, curveSegments: 14 });
+      g.rotateX(-Math.PI / 2); g.translate(0, 0.665, 0); return g;
+    });
+    crossV = new W.CylinderGeometry(0.03, 0.03, 0.24, 20); crossH = new W.CylinderGeometry(0.03, 0.03, 0.17, 20); crossH.rotateZ(Math.PI / 2);
+  }
+  const g = new W.Group();
+  const add = (geo, x = 0, y = 0, z = 0) => { const o = new W.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); };
+  latheCache[type] = latheCache[type] || new W.LatheGeometry(PROF[type].map(p => V2(p[0], p[1])), 64);
+  add(latheCache[type]);
+  if (type === "r") crenelGeos.forEach(c => add(c));
+  if (type === "k") { add(crossV, 0, 1.08); add(crossH, 0, 1.12); }
+  return g;
+}
+
+/* ---------- Your knight model (with a simple stand-in if it can't load) ---------- */
+let knightTemplate = null;
+function prepKnight(obj) {
+  obj.updateMatrixWorld(true);
+  const box = new W.Box3().setFromObject(obj), size = box.getSize(new W.Vector3()), c = box.getCenter(new W.Vector3());
+  obj.position.sub(new W.Vector3(c.x, box.min.y, c.z));
+  obj.updateMatrixWorld(true);
+  const holder = new W.Group(); holder.add(obj); holder.scale.setScalar(1 / size.y);
+  // The model's base is a hollow shell, open at the top. Close it with a cap so it doesn't look see-through from above.
+  const meshes = []; obj.traverse(m => m.isMesh && meshes.push(m));
+  if (meshes.length > 1) {
+    const tops = meshes.map(m => new W.Box3().setFromObject(m).max.y);
+    const base = meshes[tops.indexOf(Math.min(...tops))], topY = Math.min(...tops);
+    const P = base.geometry.attributes.position, v = new W.Vector3();
+    let r = 0;
+    for (let i = 0; i < P.count; i++) {
+      v.fromBufferAttribute(P, i).applyMatrix4(base.matrixWorld);
+      if (v.y > topY - size.y * 0.004) r = Math.max(r, Math.hypot(v.x, v.z));
+    }
+    if (r > 0) {
+      const cap = new W.Mesh(new W.CircleGeometry(r * 0.995, 64));
+      cap.rotation.x = -Math.PI / 2; cap.position.y = topY - size.y * 0.003;
+      holder.add(cap);
+    }
+  }
+  knightTemplate = holder;
+}
+function standInKnight() {
+  const s = new W.Shape();
+  s.moveTo(0.2, 0.12); s.bezierCurveTo(0.29, 0.38, 0.26, 0.62, 0.16, 0.8); s.bezierCurveTo(0.12, 0.88, 0.08, 0.94, 0.05, 0.99); s.lineTo(0.02, 1.06);
+  s.bezierCurveTo(-0.02, 1, -0.04, 0.96, -0.07, 0.93); s.bezierCurveTo(-0.16, 0.86, -0.26, 0.74, -0.33, 0.62); s.quadraticCurveTo(-0.37, 0.55, -0.31, 0.52);
+  s.lineTo(-0.22, 0.53); s.bezierCurveTo(-0.14, 0.54, -0.08, 0.56, -0.05, 0.52); s.bezierCurveTo(-0.12, 0.42, -0.21, 0.3, -0.2, 0.12); s.closePath();
+  const head = new W.ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.04, bevelSegments: 8, curveSegments: 32 });
+  head.translate(0, 0, -0.07); head.rotateY(Math.PI / 2);
+  const g = new W.Group();
+  g.add(new W.Mesh(new W.LatheGeometry(BASE.map(p => V2(p[0], p[1])).concat([V2(0, 0.1)]), 64)), new W.Mesh(head));
+  g.scale.setScalar(1 / 1.1);
+  knightTemplate = g;
+}
+// Native front of the model points along -z; rotY turns it
+function makeKnight(mat, height, rotY) {
+  const g = knightTemplate.clone(true);
+  g.traverse(m => { if (m.isMesh) { m.material = mat; m.castShadow = true; m.receiveShadow = false; } });
+  mat.side = W.DoubleSide;
+  const w = new W.Group(), inner = new W.Group();
+  inner.add(g); inner.scale.setScalar(height); inner.rotation.y = rotY; w.add(inner);
+  return w;
+}
+
+/* =========================================================
+   LOADING SCENE: the pieces hop from the table onto their squares
+   ========================================================= */
+const stage = $("stage");
+function initLoader() {
+  const R = new W.WebGLRenderer({ antialias: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.outputEncoding = W.sRGBEncoding; R.toneMapping = W.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
+  R.shadowMap.enabled = true; R.shadowMap.type = W.PCFSoftShadowMap;
+  stage.appendChild(R.domElement);
+
+  const dark = document.documentElement.dataset.theme === "dark";
+  const scene = new W.Scene(), BG = dark ? 0x15110e : 0xe7e2d9;
+  scene.background = new W.Color(BG); scene.fog = new W.Fog(BG, 16, 36);
+  scene.environment = makeEnv(R, 0.9);
+
+  const cam = new W.PerspectiveCamera(36, 1, 0.1, 120);
+  const camS = { th: 0.75, ph: 0.6, k: 1.1, ty: 0.3 };
+  let baseD = 16;
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const hv = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect);
+    baseD = Math.max(19, 6.6 / Math.tan(hv));
+    scene.fog.near = baseD * 0.95; scene.fog.far = baseD * 2.3;
+  }
+  resize(); addEventListener("resize", resize);
+
+  scene.add(new W.HemisphereLight(0xffffff, dark ? 0x15110e : 0xcfc7b8, dark ? 0.3 : 0.55));
+  const spot = new W.SpotLight(0xfff6ea, 1.5, 0, 0.55, 0.8, 1);
+  spot.position.set(2.5, 19, 7); spot.target.position.set(0, 0, 0.5);
+  spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -0.0004; spot.shadow.normalBias = 0.02;
+  spot.shadow.camera.near = 8; spot.shadow.camera.far = 40;
+  scene.add(spot, spot.target);
+  const fill = new W.DirectionalLight(0xdfe6ff, 0.3); fill.position.set(-8, 6, -6); scene.add(fill);
+
+  // Table
+  const table = new W.Mesh(new W.CircleGeometry(60, 64), new W.MeshStandardMaterial({ map: tex((dark ? stoneCanvas(512, "#1d1814", ["#120e0b", "#2a231d"], 3, 0.6) : stoneCanvas(512, "#cfc6b6", ["#bdb3a1", "#ddd5c7"], 3, 0.6)), 14), roughness: 0.92 }));
+  table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table);
+
+  // Board: rounded graphite frame, stone and graphite tiles with fine seams
+  const FILES = "abcdefgh", FW = 8.8;
+  const rr = new W.Shape(), h2 = FW / 2, rad = 0.2;
+  rr.moveTo(-h2 + rad, -h2); rr.lineTo(h2 - rad, -h2); rr.quadraticCurveTo(h2, -h2, h2, -h2 + rad); rr.lineTo(h2, h2 - rad); rr.quadraticCurveTo(h2, h2, h2 - rad, h2);
+  rr.lineTo(-h2 + rad, h2); rr.quadraticCurveTo(-h2, h2, -h2, h2 - rad); rr.lineTo(-h2, -h2 + rad); rr.quadraticCurveTo(-h2, -h2, -h2 + rad, -h2);
+  const fg = new W.ExtrudeGeometry(rr, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 5, curveSegments: 12 });
+  fg.rotateX(-Math.PI / 2); fg.translate(0, 0.03, 0);
+  const frame = new W.Mesh(fg, new W.MeshPhysicalMaterial({ color: 0x22201d, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.5 }));
+  frame.castShadow = frame.receiveShadow = true; scene.add(frame);
+  const FT = 0.20;   // frame top
+  const nc = document.createElement("canvas"); nc.width = nc.height = 1024;
+  const g2 = nc.getContext("2d"), U = 1024 / FW;
+  g2.strokeStyle = "#c9a24a"; g2.lineWidth = 3; g2.strokeRect(0.36 * U, 0.36 * U, (FW - 0.72) * U, (FW - 0.72) * U);
+  g2.fillStyle = "#d9b45f"; g2.font = `600 ${0.18 * U}px "Plus Jakarta Sans", Arial, sans-serif`; g2.textAlign = "center"; g2.textBaseline = "middle";
+  for (let i = 0; i < 8; i++) {
+    const c = (i - 3.5 + FW / 2) * U, z = (3.5 - i + FW / 2) * U;
+    g2.fillText(FILES[i], c, 1024 - 0.19 * U);
+    g2.save(); g2.translate(c, 0.19 * U); g2.rotate(Math.PI); g2.fillText(FILES[i], 0, 0); g2.restore();
+    g2.fillText(String(i + 1), 0.19 * U, z);
+    g2.save(); g2.translate(1024 - 0.19 * U, z); g2.rotate(Math.PI); g2.fillText(String(i + 1), 0, 0); g2.restore();
+  }
+  const labels = new W.Mesh(new W.PlaneGeometry(FW, FW), new W.MeshBasicMaterial({ map: tex(nc), transparent: true, depthWrite: false }));
+  labels.rotation.x = -Math.PI / 2; labels.position.y = FT + 0.001; scene.add(labels);
+
+  const BY = FT + 0.04, sqGeo = new W.BoxGeometry(0.985, 0.04, 0.985);
+  const lightM = [0, 1, 2].map(i => new W.MeshStandardMaterial({ map: tex(stoneCanvas(256, "#efece6", ["#e2ded6", "#f8f6f2", "#d8d3ca"], 20 + i)), roughness: 0.6, envMapIntensity: 0.4 }));
+  const darkM = [0, 1, 2].map(i => new W.MeshStandardMaterial({ map: tex(stoneCanvas(256, "#3a3632", ["#2f2c29", "#47433e", "#27241f"], 40 + i, 0.6)), roughness: 0.75, envMapIntensity: 0.22 }));
+  const sqs = {};
+  for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) {
+    const m = new W.Mesh(sqGeo, ((f + r) % 2 ? lightM : darkM)[(f * 5 + r) % 3]);
+    m.position.set(f - 3.5, BY - 0.02, 3.5 - r); m.receiveShadow = true;
+    scene.add(m); sqs[FILES[f] + (r + 1)] = m;
+  }
+
+  // Pieces: bone-white satin and glossy black
+  // Light mode: warm ivory pieces, so they stand out from the pale table and squares. Dark mode: bone white.
+  const ivory = dark ? 0xedebe5 : 0xe0c99a;
+  const white = new W.MeshPhysicalMaterial({ color: ivory, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.18 });
+  const black = new W.MeshPhysicalMaterial({ color: 0x0f0f11, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.7 });
+  // Your knight has very fine detail, so on the small board it gets a softer finish to avoid sparkle
+  const whiteK = new W.MeshStandardMaterial({ color: ivory, roughness: 0.45 });
+  const blackK = new W.MeshPhysicalMaterial({ color: 0x0f0f11, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 0.7 });
+  const BACK = "rnbqkbnr", rnd = seeded(42), setup = [];
+  for (let f = 0; f < 8; f++) setup.push({ t: BACK[f], c: "w", f, r: 1 }, { t: "p", c: "w", f, r: 2 }, { t: BACK[f], c: "b", f, r: 8 }, { t: "p", c: "b", f, r: 7 });
+  // Each player's pieces start on the table on their own side, in a loose jumble
+  for (const col of ["w", "b"]) {
+    const slots = [];
+    for (const z of [5.9, 7.0]) for (let i = 0; i < 8; i++) slots.push([i - 3.5 + (rnd() - 0.5) * 0.25, (col === "w" ? 1 : -1) * (z + (rnd() - 0.5) * 0.3)]);
+    slots.sort(() => rnd() - 0.5);
+    setup.filter(p => p.c === col).forEach((p, i) => { [p.sx, p.sz] = slots[i]; });
+  }
+  setup.forEach(p => {
+    const mat = p.c === "w" ? white : black;
+    p.obj = p.t === "n" ? makeKnight(p.c === "w" ? whiteK : blackK, 1.0, 0) : makePiece(p.t, mat);
+    p.tx = p.f - 3.5; p.tz = 3.5 - (p.r - 1);
+    p.tr = p.t === "n" ? (p.c === "w" ? 2.05 : 2.3) : 0;   // knights face left, like a chess diagram
+    p.sr = p.tr + (rnd() - 0.5) * 2.4;
+    p.obj.position.set(p.sx, 0, p.sz); p.obj.rotation.y = p.sr;
+    scene.add(p.obj);
+  });
+  // Set-up order: rooks, knights, bishops, queens, kings, then pawns, alternating colours
+  const seq = [];
+  for (const t of "rnbqkp") {
+    const w = setup.filter(p => p.t === t && p.c === "w").sort((a, b) => a.f - b.f);
+    const b = setup.filter(p => p.t === t && p.c === "b").sort((a, b) => a.f - b.f);
+    w.forEach((p, i) => { seq.push(p); if (b[i]) seq.push(b[i]); });
+  }
+
+  const tweens = [];
+  const tween = (delay, dur, fn) => tweens.push({ t0: performance.now() + delay, dur, fn });
+  let placed = 0;
+  const countEl = $("lcount"), statusEl = $("lstatus"), barEl = $("lbar");
+  statusEl.textContent = "Setting up the board"; barEl.style.width = "0%";
+  function hop(p, delay, dur, toX, toZ, toY, height, rotTo, done) {
+    tween(delay, dur, (() => {
+      let fx, fz, fy, fr;
+      return q => {
+        if (fx === undefined) { fx = p.obj.position.x; fz = p.obj.position.z; fy = p.obj.position.y; fr = p.obj.rotation.y; }
+        const e = easeIO(q);
+        p.obj.position.set(lerp(fx, toX, e), lerp(fy, toY, e) + Math.sin(q * Math.PI) * height, lerp(fz, toZ, e));
+        p.obj.rotation.y = lerp(fr, rotTo, e);
+        if (q === 1) {
+          tween(0, 240, s => { const k = Math.sin(s * Math.PI); p.obj.scale.set(1 + k * 0.05, 1 - k * 0.08, 1 + k * 0.05); });
+          done && done();
+        }
+      };
+    })());
+  }
+  const land = () => { placed++; countEl.textContent = `${placed} / 32`; barEl.style.width = (placed / 32 * 100) + "%"; };
+
+  const STEP = 90, DUR = 760, T0 = 700, tAll = T0 + (seq.length - 1) * STEP + DUR;
+  if (reduce) {
+    seq.forEach(p => { p.obj.position.set(p.tx, BY, p.tz); p.obj.rotation.y = p.tr; land(); });
+    camS.th = 0; camS.ph = 0.9; camS.k = 1; statusEl.textContent = "Board ready";
+    setTimeout(() => L.finish(true), 1100);
+  } else {
+    seq.forEach((p, i) => hop(p, T0 + i * STEP, DUR, p.tx, p.tz, BY, 1.25 + Math.hypot(p.tx - p.sx, p.tz - p.sz) * 0.06, p.tr, land));
+    tween(0, tAll + 300, q => { const e = easeIO(q); camS.th = lerp(0.75, 0, e); camS.ph = lerp(0.6, 0.9, e); camS.k = lerp(1.1, 1, e); });
+    setTimeout(() => {   // 1. e4
+      if (L.finished) return;
+      statusEl.textContent = "1. e4";
+      const pawn = setup.find(p => p.t === "p" && p.c === "w" && p.f === 4);
+      hop(pawn, 0, 620, 0.5, 0.5, BY, 0.55, 0, () => {
+        for (const k of ["e2", "e4"]) { sqs[k].material = sqs[k].material.clone(); sqs[k].material.color.setHex(0xe8cf7a); }
+        statusEl.textContent = "1. e4 — your move";
+      });
+    }, tAll + 200);
+    setTimeout(() => L.finish(false), tAll + 1500);
+  }
+  L.onDive = () => tween(0, 1400, q => { const e = easeIO(q); camS.ph = lerp(0.9, 1.32, e); camS.k = lerp(1, 0.55, e); camS.ty = lerp(0.3, 0.38, e); });
+
+  let alive = true;
+  R.setAnimationLoop(() => {
+    if (!alive) return;
+    const now = performance.now();
+    for (let i = tweens.length - 1; i >= 0; i--) {
+      const tw = tweens[i]; if (now < tw.t0) continue;
+      const q = Math.min(1, (now - tw.t0) / tw.dur); tw.fn(q);
+      if (q === 1) tweens.splice(i, 1);
+    }
+    const d = baseD * camS.k;
+    cam.position.set(Math.sin(camS.th) * Math.cos(camS.ph) * d, Math.sin(camS.ph) * d, Math.cos(camS.th) * Math.cos(camS.ph) * d + 0.6);
+    cam.lookAt(0, camS.ty, 0.6 + 1.6);   // aim a little below the board so it sits higher, leaving room for the name
+    R.render(scene, cam);
+  });
+  requestAnimationFrame(() => stage.classList.add("on"));
+  L.stop = () => { alive = false; R.setAnimationLoop(null); removeEventListener("resize", resize); R.dispose(); R.forceContextLoss(); };
+}
+
+/* =========================================================
+   HERO KNIGHT: floating, drag to rotate
+   ========================================================= */
+function initKnight() {
+  const box = $("knight");
+  const R = new W.WebGLRenderer({ antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.outputEncoding = W.sRGBEncoding; R.toneMapping = W.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  box.prepend(R.domElement);
+  const sc = new W.Scene(); sc.environment = makeEnv(R);
+  const cam = new W.PerspectiveCamera(28, 1, 0.1, 50);
+  cam.position.set(0, 0.68, 3.5); cam.lookAt(0, 0.5, 0);
+  const key = new W.DirectionalLight(0xfff4e6, 1.3); key.position.set(-2, 3, 2.5); sc.add(key);
+  const rim = new W.DirectionalLight(0xffffff, 1.6); rim.position.set(2.5, 1.6, -2.6); sc.add(rim);
+  const rim2 = new W.DirectionalLight(0xe6bd5c, 0.9); rim2.position.set(-2.5, 0.8, -2.5); sc.add(rim2);
+  sc.add(new W.HemisphereLight(0xffffff, 0x0e0f10, 0.3));
+
+  const mat = new W.MeshPhysicalMaterial({ clearcoat: 1 });
+  // Light page: glossy black knight. Dark page: bone-white knight.
+  const paint = () => {
+    const dk = document.documentElement.dataset.theme === "dark";
+    mat.color.setHex(dk ? 0xeeeae2 : 0x151312); mat.roughness = dk ? 0.3 : 0.2; mat.clearcoatRoughness = dk ? 0.14 : 0.06;
+    if (shadow) shadow.material.color.setHex(dk ? 0x000000 : 0xffffff);
+    if (drawNow) drawNow();
+  };
+  let drawNow = null;
+  let shadow = null;
+  const pivot = new W.Group(); sc.add(pivot);
+  pivot.add(makeKnight(mat, 1.08, 0));
+
+  const sc2 = document.createElement("canvas"); sc2.width = sc2.height = 128;
+  const sg = sc2.getContext("2d"), grd = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, "rgba(40,28,18,.55)"); grd.addColorStop(1, "rgba(0,0,0,0)"); sg.fillStyle = grd; sg.fillRect(0, 0, 128, 128);
+  shadow = new W.Mesh(new W.PlaneGeometry(1.1, 1.1), new W.MeshBasicMaterial({ map: new W.CanvasTexture(sc2), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.16; sc.add(shadow);
+  paint(); document.addEventListener("themechange", paint);
+  pivot.visible = false;
+
+  let rotY = 2.0, rotX = 0, vel = 0, drag = false, lx = 0, ly = 0, enterT = 0;
+  const look = { x: 0, y: 0 }, lookT = { x: 0, y: 0 };
+  if (!reduce) addEventListener("pointermove", e => { if (drag) return; lookT.y = (e.clientX / innerWidth - 0.5) * 0.9; lookT.x = (e.clientY / innerHeight - 0.5) * 0.35; }, { passive: true });
+  box.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; vel = 0; try { box.setPointerCapture(e.pointerId); } catch (err) {} box.classList.add("grabbing"); });
+  box.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    vel = dx * 0.012; rotY += vel; rotX = Math.max(-0.45, Math.min(0.45, rotX + dy * 0.006));
+  });
+  const up = () => { drag = false; box.classList.remove("grabbing"); };
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { vel = -0.09; e.preventDefault(); } if (e.key === "ArrowRight") { vel = 0.09; e.preventDefault(); } });
+
+  L.knightEnter = () => { pivot.visible = true; enterT = performance.now(); };
+  if (L.finished) L.knightEnter();
+
+  const loop = t => {
+    if (!drag) { rotY += vel; vel *= 0.95; if (Math.abs(vel) < 0.004 && !reduce) rotY += 0.0045; rotX *= 0.92; }
+    const p = enterT ? Math.min(1, (performance.now() - enterT) / 1800) : 0, e = easeOut(p);
+    const bob = reduce ? 0 : Math.sin(t / 650) * 0.05;
+    pivot.position.y = bob + (1 - e) * -0.4;
+    pivot.scale.setScalar(0.7 + 0.3 * e);
+    look.x += (lookT.x - look.x) * 0.05; look.y += (lookT.y - look.y) * 0.05;
+    pivot.rotation.set(rotX + look.x, rotY + look.y - (1 - e) * 3.2, 0);
+    shadow.material.opacity = e * (0.8 - bob * 2);
+    shadow.scale.setScalar(1 - bob * 1.4);
+    R.render(sc, cam);
+  };
+  drawNow = () => R.render(sc, cam);
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const knightRO = new ResizeObserver(size); knightRO.observe(box); size();
+  const knightIO = new IntersectionObserver(es => R.setAnimationLoop(es[0].isIntersecting ? loop : null));
+  knightIO.observe(box);
+}
+
+/* ---------- Start: load the knight, then build both scenes ---------- */
+let glOK = false;
+try { const c = document.createElement("canvas"); glOK = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) {}
+
+function start() {
+  try { initKnight(); } catch (e) { $("knight").classList.add("nogl"); }
+  if (L.finished) return;
+  try { initLoader(); } catch (e) { L.finish(true); }
+}
+if (!glOK) {
+  $("knight").classList.add("nogl"); L.finish(true);
+} else {
+  let settled = false;
+  const go = ok => { if (settled) return; settled = true; if (!ok) standInKnight(); start(); };
+  const timeout = setTimeout(() => go(false), 12000);
+  new FBXLoader().load(MODEL_URL,
+    obj => { clearTimeout(timeout); try { prepKnight(obj); go(true); } catch (e) { go(false); } },
+    xhr => { if (xhr.total) { $("lbar").style.width = Math.round(xhr.loaded / xhr.total * 100) + "%"; $("lstatus").textContent = `Unboxing the pieces · ${Math.round(xhr.loaded / xhr.total * 100)}%`; } },
+    () => { clearTimeout(timeout); go(false); });
+}
+</script>
+</body>
+</html>
